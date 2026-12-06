@@ -111,6 +111,56 @@ body[data-t=xmas] .mq::before,body[data-t=xmas] .mq::after{background:radial-gra
 .bow{display:none;position:absolute;top:-52px;left:50%;transform:translateX(-50%);width:130px;z-index:4;filter:drop-shadow(0 4px 4px #0006);pointer-events:none}body[data-t=xmas] .bow{display:block}
 #toast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:14px;z-index:120;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s}#toast.on{opacity:1}
 @media(max-width:768px){body{overflow-x:hidden}.room{padding:6px 6px var(--tr)}.booth{border-radius:18px 18px 8px 8px}.mq{margin:6px 8px 0;padding:10px}.bay{margin:6px 8px 0;gap:6px}.cur{width:14px!important}.live,.bl small,.hd h2 small{display:none}.con{margin:6px 10px}.coin{font-size:11px;padding:4px 8px}.screen{padding:8px;overflow-x:hidden}.btn{font-size:14px;padding:6px 12px}.cta .btn{font-size:20px;padding:16px}.bow{width:90px;top:-38px}}
+
+/* ===== MOBILE (<=768px) — desktop/iPad rules above stay untouched ===== */
+@media(max-width:768px){
+ html,body{overflow-x:hidden}
+ body{--tr:clamp(18px,4dvh,34px)}
+ .room{padding:max(12px,env(safe-area-inset-top)) 2px var(--tr);gap:6px}
+ /* 1. top bar: one clean row */
+ .bar{flex-wrap:nowrap;white-space:nowrap;gap:6px;padding:0 6px}
+ .bl{font-size:12px;white-space:nowrap;gap:4px;min-width:0}
+ .bl select{font-size:12px;padding:4px 6px;max-width:58vw;min-height:32px;text-overflow:ellipsis}
+ .bar .row{flex-wrap:nowrap;gap:4px}.bar .btn.sm{padding:4px 10px;font-size:12px;min-height:32px;white-space:nowrap;box-shadow:0 2px 0 var(--ink)}.bar .btn small{display:none}
+ /* 2. slim cabinet, slim curtains, compact marquee */
+ .booth{border-width:3px;border-radius:16px 16px 8px 8px;box-shadow:3px 3px 0 var(--ink)}
+ .mq{margin:4px 4px 0;padding:8px;min-height:0;border-width:2px;gap:8px}
+ .mq .lg{display:flex;justify-content:center;text-align:center}.mq .lg img{max-height:36px;margin:0 auto}.mq .lg h1{font-size:18px}
+ .mq::before,.mq::after{height:5px}
+ .bow{width:70px;top:-28px}.hol{width:50px;top:-14px}.hol.l{left:6px}.hol.r{right:6px}
+ .bay{margin:6px 0 0;gap:2px}
+ .cur,.booth.open .cur{width:10px!important;border-width:2px;border-radius:6px}.cur::after{height:7px;border-width:1px}
+ .sw{border-width:2px;border-radius:12px;box-shadow:2px 2px 0 var(--ink)}
+ .con{margin:4px 8px;min-height:30px}.coin{font-size:10px;padding:3px 8px}
+ .screen{padding:8px;gap:6px}
+ .hd{white-space:nowrap;gap:8px}.hd>span{display:none}.hd h2{font-size:16px;white-space:nowrap}.hd h2 small{display:none}
+ .hd .btn{padding:4px 10px;font-size:12px;min-height:32px;white-space:nowrap}
+ #s1 .main{grid-template-columns:1fr;grid-template-rows:auto auto}.mirror .v{min-height:200px;height:34vh}
+ .cta{gap:10px}.cta .btn{font-size:20px;padding:14px}
+ /* 4a. step 2: 2-column frame grid */
+ #t0,#t1{flex:1;font-size:12px;padding:6px 8px;min-height:40px}
+ .ev input{min-width:0;width:100%;flex:none}.ev .btn.sm{flex:1;font-size:12px}
+ #cats{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:4px}#cats .btn{flex:none;font-size:12px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:10px}.fc{padding:8px}.fc b{font-size:13px}.bd{font-size:11px}
+ /* 3. step 3: camera first */
+ #s3 .main{grid-template-columns:1fr;grid-template-rows:auto auto;order:1;gap:6px}
+ #s3 .stage{height:44vh;max-height:44vh;min-height:200px;width:100%;aspect-ratio:auto}
+ #s3>.row:last-child{order:2;flex-wrap:nowrap;gap:6px}#s3>.row:last-child .btn{min-height:44px;font-size:14px;padding:6px 10px}
+ #shoot{min-width:0!important;flex:2}#next{flex:1}#s3>.row:last-child .btn small{display:none}
+ #s3>.row.cam{order:3;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+ .cam .tms{display:flex!important;grid-column:1/-1;gap:6px;align-items:center}.cam .tms span{font-size:12px;white-space:nowrap}.cam .tms .btn{flex:1}
+ .cam .btn.sm,.cam select,.cam label.btn{padding:6px 8px;font-size:12px;min-height:34px;width:100%;box-shadow:0 2px 0 var(--ink);white-space:nowrap}
+ .cam select{box-shadow:none;border-width:1px}
+ .film{flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:6px}.th{min-width:96px;padding:4px}.th .btn{font-size:11px;padding:2px 6px;min-height:28px}.th .btn small{display:none}
+ /* 4b. step 4: dispenser preview above the fold */
+ #s4 .main{grid-template-columns:1fr;grid-template-rows:auto auto;gap:8px}
+ #pv{height:46vh;max-height:46vh;flex:none}.lc>.row{gap:6px}.lc>.row b{font-size:12px}.lc>.row .btn{padding:4px 10px;font-size:12px;min-height:32px}
+ .side{display:flex;flex-direction:column;flex-wrap:nowrap;overflow:visible;gap:8px;padding:10px}
+ .side .btn{width:100%;flex:none}
+ #lineBtn,#dl,#dlGif,#print,#again{order:-1}
+ .fgrid{display:flex;overflow-x:auto;gap:6px}.fgrid .btn{flex:none;width:auto;min-width:96px}
+ .stp{display:flex;overflow-x:auto;gap:6px}.stp .btn{flex:none;width:46px}
+}
 </style></head><body data-t="xmas"><div class="room"><canvas id="snow"></canvas>
 <span class="st" style="left:3%;top:22%">✨</span><span class="st" style="right:3%;top:30%">💖</span><span class="st" style="left:2%;top:58%">📸</span><span class="st" style="right:2%;top:62%">🎀</span>
 <div class="bar"><label class="bl">เปลี่ยนสีตู้ <small>Booth Theme</small><select id="theme"><option value="xmas">🎄 Merry Christmas (คริสต์มาส + หิมะตก)</option><option value="pop">⚡ Pop Yellow-Blue</option><option value="pastel">🌸 Sweet Pastel Pink</option><option value="velvet">❤️ Retro Red Velvet</option><option value="chrome">💿 Y2K Cyber Chrome</option></select></label>
@@ -139,7 +189,7 @@ body[data-t=xmas] .mq::before,body[data-t=xmas] .mq::after{background:radial-gra
   <div class="film" id="film"></div>
  </div>
  <div class="row cam">
-  <span>หน่วงเวลา:</span><button class="btn sm tm on" data-s="3">3 วินาที</button><button class="btn sm tm" data-s="5">5 วินาที</button><button class="btn sm tm" data-s="10">10 วินาที</button>
+  <div class="tms" style="display:contents"><span>หน่วงเวลา:</span><button class="btn sm tm on" data-s="3">3 วินาที</button><button class="btn sm tm" data-s="5">5 วินาที</button><button class="btn sm tm" data-s="10">10 วินาที</button></div>
   <select id="camSel" title="กล้อง"></select><select id="esel" title="เอฟเฟกต์กล้อง"></select><select id="fsel" title="ฟิลเตอร์สี"></select>
   <button class="btn sm on" id="mirBtn">กลับด้านกระจก</button>
   <label class="btn sm"><input type="checkbox" id="auto" checked style="margin-right:6px">ถ่ายต่อเนื่องอัตโนมัติ</label>
